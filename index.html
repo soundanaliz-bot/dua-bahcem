@@ -177,7 +177,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.m
 
 // Ses dosyaları: hazır olanlar ses/ klasöründe, eklenenler yalnızca bu tarayıcıda (IndexedDB)
 const store=(rw,f)=>new Promise((ok,no)=>{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('ses');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('ses',rw),q=f(t.objectStore('ses'));t.oncomplete=()=>{ok(q.result);r.result.close()};t.onerror=t.onabort=()=>no(t.error)}});
-const READY=id=>!['yemek-once','kolaylik','fatiha'].includes(id),A=$('aud');let url;
+const READY=id=>!['yemek-once', 'kolaylik', 'fatiha', 'tevhid', 'evden-cikis', 'ilim', 'subhaneke', 'ettehiyyatu', 'rabbena-atina', 'rabbenagfirli', 'kevser'].includes(id),A=$('aud');let url;
 const lab=()=>$('play').textContent=A.paused?'Duayı dinle':'Durdur';
 function player(b){A.pause();if(url)URL.revokeObjectURL(url);url=b?URL.createObjectURL(b):null;const src=url||(READY(cur[0])?`ses/${cur[0]}.mp3`:'');
  if(src)A.src=src;else A.removeAttribute('src');$('ses').querySelector('.row').hidden=!src;$('fdel').hidden=!b;$('flab').textContent=b?'Sesi değiştir':'Ses dosyası ekle';
