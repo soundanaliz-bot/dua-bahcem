@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dua bahçem</title>
+<meta name="claude:search" content="Çocuklar için dua öğrenme uygulaması. Çocuk duayı parça parça Arapça yazılışı, okunuşu ve Türkçe anlamıyla öğrenir, duayı sesli dinler, sonra sıralama ve anlam bulma oyunları oynar. Tamamlanan her dua, turkuaz gökyüzü altındaki cami bahçesinde bir lale açtırır. Dua ezberleme oyunu, namaz duaları ve kısa sureler.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2a3d);--ink:light-dark(#12304a,#eef9fa);--soft:light-dark(#d8f3f3,#134258);--blue:light-dark(#1450a3,#8fc4ff);--btn:#1450a3;--red:#d8342b;--line:light-dark(#a9dcdd,#2a6178);--ok:light-dark(#c9efcf,#1d5a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;font-weight:800;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px;border-radius:16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1000px;margin:auto;padding-inline:max(16px,4vw)}
+.main{background:var(--btn);color:#fff;font-weight:700;padding:10px 22px}
+.sub{background:var(--soft);font-weight:700;padding:10px 18px}
+button:disabled{opacity:.45;cursor:default}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;line-height:2}
+.noar .ar{display:none}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+#scene{position:relative;background:light-dark(#76d0d6,#0d3a5c)}
+#scene svg{display:block;width:100%;height:clamp(330px,56vw,480px)}
+#scene header{position:absolute;inset:0 0 auto;padding-top:22px;color:light-dark(#0b2c4d,#fff)}
+#scene h1{font-size:clamp(36px,8vw,52px)}
+#count{font-weight:700}
+.st{transform-box:fill-box;transform-origin:50% 100%}
+.open{animation:grow .7s ease-out}@keyframes grow{from{transform:scale(.4)}}
+</style>
+<section id="scene">
+<svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cami bahçesinde laleler">
+<circle cx="600" cy="110" r="44" fill="light-dark(#fff6c9,#f4f7ff)"/><circle cx="582" cy="100" r="40" fill="light-dark(transparent,#0d3a5c)"/>
+<g fill="light-dark(#fff,#2b5f86)" opacity=".85"><path d="M90 190q8-26 36-22q16-28 46-12q30-6 34 34z"/><path d="M610 215q8-20 30-17q16-24 42-8q24-4 28 25z"/></g>
+<path d="M0 330Q170 240 380 310T800 270V480H0z" fill="light-dark(#5bbd9b,#17594f)"/>
+<g><path d="M268 190h16v160h-16zM516 190h16v160h-16z" fill="light-dark(#fff,#d5e8f2)"/><path d="M264 236h24v7h-24zM512 236h24v7h-24z" fill="#1450a3"/><path d="M266 190l10-42 10 42zM514 190l10-42 10 42z" fill="#1450a3"/>
+<path d="M310 270h180v80H310z" fill="light-dark(#fff,#d5e8f2)"/><path d="M430 270h60v80h-60z" fill="#1450a3" opacity=".12"/>
+<path d="M322 270a78 74 0 0 1 156 0z" fill="#1450a3"/><path d="M415 198a78 74 0 0 1 63 72h-34q0-46-29-72z" fill="#0c3a7c"/>
+<path d="M398 172h4v26h-4z" fill="#1450a3"/><path d="M406 158a10 10 0 1 0 0 14a8 8 0 1 1 0-14z" fill="#d8342b"/>
+<path d="M382 350v-34q0-18 18-26q18 8 18 26v34z" fill="#138a93"/><path d="M332 326v-18q0-10 10-15q10 5 10 15v18zM448 326v-18q0-10 10-15q10 5 10 15v18z" fill="#138a93"/></g>
+<path d="M0 350Q220 310 420 345T800 330V480H0z" fill="light-dark(#2f9d72,#0f4a3c)"/>
+<g id="tulips"></g></svg>
+<header><div class="wrap"><h1>Dua bahçem</h1><p id="count"></p></div></header>
+</section>
+<style>
+#list{padding-block:22px 36px}
+#next{width:100%;text-align:left;background:var(--red);color:#fff;padding:14px 20px;font-size:20px;font-weight:800;margin-bottom:26px}
+#next small{display:block;font-size:15px;font-weight:500}
+#list h2{font-size:26px;margin:26px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.card{display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);padding:12px 14px}
+.card b{display:block;font-size:19px;line-height:1.2}.card small{font-size:14px}.card svg{width:34px;height:46px;flex:none}
+footer{background:var(--soft);padding-block:22px;font-size:15px}footer .wrap{display:grid;gap:12px;justify-items:start}footer .sub{background:var(--bg)}
+</style>
+<div class="wrap" id="list"><button id="next"></button><div id="groups"></div></div>
+<footer><div class="wrap"><button class="sub" id="arbtn"></button>
+<p>Büyüklere not: Latin harfli okunuş yaklaşıktır. Bazı Arapça seslerin Türkçede karşılığı yoktur; doğru telaffuz için bir hocadan veya güvenilir bir kayıttan dinleyin. Anlamlar çocuklar için sadeleştirilmiştir.</p><p>Hazır sesler bilgisayarla üretilmiştir, bir hafız ya da hoca okuması değildir; hata içerebilir ve tecvid için örnek alınmamalıdır. Kaynak: Islamic Audio Library (github.com/yasinULLAH/islamic-audio-library), CC0 kamu malı.</p><p>İlerleme ve eklenen sesler yalnızca bu cihazda saklanır.</p></div></footer>
+</main>
+
+<main id="dua" hidden>
+<style>
+#dua{padding-block:14px 40px}
+#dua h2{font-size:clamp(30px,7vw,42px);margin-top:14px}
+#when{margin:4px 0 16px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+nav button{background:var(--soft);font-weight:700;padding:8px 4px;line-height:1.15}
+nav button[aria-pressed=true]{background:var(--btn);color:#fff}
+#stage{background:var(--soft);border-radius:24px;padding:20px;text-align:center}
+#stage .ar{font-size:clamp(32px,8vw,48px)}
+.ok{font-size:clamp(23px,6vw,30px);font-weight:800;color:var(--blue);line-height:1.25}
+.an{font-size:19px;margin-top:8px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}.dots i{height:10px;flex:0 1 34px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+#stage .sub,.pc{background:var(--bg)}
+.pc{font-weight:700;padding:10px 16px;font-size:19px}
+.slot{min-height:76px;border:3px dashed var(--line);border-radius:18px;padding:12px;margin-top:14px;font-size:21px;font-weight:700;color:var(--blue)}
+.opts{display:grid;gap:10px;margin-top:16px}.opts button{background:var(--bg);padding:12px 16px;font-size:18px;line-height:1.3}
+.good{background:var(--ok)!important}.bad{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:28px;margin-top:12px;font-weight:700}
+.hid{filter:blur(12px);user-select:none}
+.full{text-align:left;margin-top:26px}.full h3{font-size:22px;margin-bottom:8px}.full .ar{font-size:27px;text-align:right}.full p+p{margin-top:10px}
+#voice{margin-top:22px;display:grid;gap:8px;justify-items:start}#voice h3{font-size:22px}#ses{margin-bottom:16px}#ses .row{justify-content:flex-start;margin:0}#ses [aria-pressed=true]{background:var(--red);color:#fff}#smsg{font-size:15px;margin-top:6px}
+label.sub{border-radius:16px;min-height:48px;display:inline-flex;align-items:center;cursor:pointer}label.sub:focus-within{outline:3px solid var(--red)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<div class="wrap">
+<button class="sub" id="back">← Bahçeye dön</button>
+<h2 id="name"></h2><p id="when"></p>
+<div id="ses"><audio id="aud" preload="none"></audio><div class="row"><button class="main" id="play">Duayı dinle</button><button class="sub" id="slow" aria-pressed="false">Yavaş</button><button class="sub" id="loop" aria-pressed="false">Tekrarla</button></div><p id="smsg" role="status"></p></div>
+<nav id="tabs"><button data-m="0">Öğren</button><button data-m="1">Sırala</button><button data-m="2">Anlamını bul</button></nav>
+<div id="stage" aria-live="polite"></div>
+<section class="full"><h3>Duanın tamamı</h3><div id="all"></div></section>
+<section id="voice"><h3>Başka bir ses ekle</h3><p>Anne, baba ya da hoca duayı telefona okuyup ses dosyasını buraya ekleyebilir. Yukarıda artık o ses çalar.</p>
+<label class="sub"><input type="file" id="file" accept="audio/*"><span id="flab">Ses dosyası ekle</span></label><button class="sub" id="fdel" hidden>Eklenen sesi kaldır</button><p id="vmsg" role="status"></p></section>
+</div></main>
+
+<script>{
+// [kimlik, ad, ne zaman okunur, kaynak, [[Arapça, okunuş, anlam], ...]]
+const G=[
+['İlk adımlar',[
+['besmele','Besmele','Her güzel işe başlarken okunur.','',[['بِسْمِ اللّٰهِ','Bismillâhir','Allah’ın adıyla başlarım.'],['الرَّحْمٰنِ','rahmânir','O, Rahmân’dır: herkese çok merhametlidir.'],['الرَّحِيمِ','rahîm','O, Rahîm’dir: çok şefkatlidir.']]],
+['tevhid','Kelime-i tevhid','Allah’ın bir olduğunu söyleriz.','',[['لَا إِلٰهَ إِلَّا اللّٰهُ','Lâ ilâhe illallâh','Allah’tan başka ilah yoktur.'],['مُحَمَّدٌ رَسُولُ اللّٰهِ','Muhammedün Resûlullâh','Muhammed, Allah’ın elçisidir.']]],
+['sehadet','Kelime-i şehadet','İnancımızı söylerken okunur.','',[['أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ','Eşhedü en lâ ilâhe illallâh','Şahitlik ederim ki Allah’tan başka ilah yoktur.'],['وَأَشْهَدُ أَنَّ مُحَمَّدًا','ve eşhedü enne Muhammeden','Yine şahitlik ederim ki Muhammed,'],['عَبْدُهُ وَرَسُولُهُ','abdühû ve Resûlüh','O’nun kulu ve elçisidir.']]]]],
+['Günlük dualar',[
+['yemek-once','Yemekten önce','Sofraya oturunca okunur.','Muvatta',[['اللّٰهُمَّ بَارِكْ لَنَا','Allâhümme bârik lenâ','Allah’ım! Bize bereket ver,'],['فِيمَا رَزَقْتَنَا','fîmâ razaktenâ','bize verdiğin yiyeceklerde.'],['وَقِنَا عَذَابَ النَّارِ','ve kınâ azâben-nâr','Bizi ateşin azabından koru.']]],
+['yemek-sonra','Yemekten sonra','Doyunca teşekkür etmek için okunur.','Ebû Dâvûd, Tirmizî',[['الْحَمْدُ لِلّٰهِ الَّذِي','Elhamdülillâhillezî','Hamd, Allah’a olsun.'],['أَطْعَمَنَا وَسَقَانَا','et’amenâ ve sekânâ','O bizi yedirdi ve içirdi.'],['وَجَعَلَنَا مُسْلِمِينَ','ve cealenâ müslimîn','Bizi Müslümanlardan yaptı.']]],
+['uyku','Uyumadan önce','Yatağa girince okunur.','Buhârî',[['بِاسْمِكَ اللّٰهُمَّ','Bismikellâhümme','Allah’ım! Senin adınla'],['أَمُوتُ وَأَحْيَا','emûtü ve ahyâ','ölür ve dirilirim; yani uyur ve uyanırım.']]],
+['uyaninca','Uyanınca','Sabah gözünü açınca okunur.','Buhârî',[['الْحَمْدُ لِلّٰهِ الَّذِي','Elhamdülillâhillezî','Hamd, Allah’a olsun.'],['أَحْيَانَا بَعْدَ مَا أَمَاتَنَا','ahyânâ ba’de mâ emâtenâ','O bizi uyuttuktan sonra yeniden uyandırdı.'],['وَإِلَيْهِ النُّشُورُ','ve ileyhin-nüşûr','Sonunda dönüş O’nadır.']]],
+['evden-cikis','Evden çıkarken','Kapıdan çıkarken okunur.','Ebû Dâvûd, Tirmizî',[['بِسْمِ اللّٰهِ','Bismillâhi','Allah’ın adıyla çıkıyorum.'],['تَوَكَّلْتُ عَلَى اللّٰهِ','tevekkeltü alallâh','Allah’a güvendim.'],['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ','lâ havle ve lâ kuvvete illâ billâh','Güç ve kuvvet ancak Allah’ın yardımıyladır.']]],
+['kolaylik','Kolaylık duası','Derse ya da zor bir işe başlarken okunur.','',[['رَبِّ يَسِّرْ','Rabbi yessir','Rabbim, kolaylaştır,'],['وَلَا تُعَسِّرْ','ve lâ tuassir','zorlaştırma.'],['رَبِّ تَمِّمْ بِالْخَيْرِ','Rabbi temmim bilhayr','Rabbim, hayırla tamamla.']]],
+['ilim','İlim duası','Ders çalışırken okunur.','Tâhâ suresi, 114. ayet',[['رَبِّ','Rabbi','Rabbim!'],['زِدْنِي عِلْمًا','zidnî ılmâ','Bilgimi artır.']]],
+['anne-baba','Anne baba duası','Annemiz ve babamız için okunur.','İsrâ suresi, 24. ayet',[['رَبِّ ارْحَمْهُمَا','Rabbirhamhümâ','Rabbim! Anneme ve babama merhamet et;'],['كَمَا رَبَّيَانِي صَغِيرًا','kemâ rabbeyânî sağîrâ','tıpkı onların beni küçükken büyüttükleri gibi.']]]]],
+['Namaz duaları',[
+['subhaneke','Sübhâneke','Namazın başında okunur.','',[['سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ','Sübhânekellâhümme ve bihamdik','Allah’ım! Sen her eksiklikten uzaksın; seni överim.'],['وَتَبَارَكَ اسْمُكَ','ve tebârekesmük','Senin adın mübarektir.'],['وَتَعَالَى جَدُّكَ','ve teâlâ ceddük','Senin şanın çok yücedir.'],['وَلَا إِلٰهَ غَيْرُكَ','ve lâ ilâhe ğayrük','Senden başka ilah yoktur.']]],
+['ettehiyyatu','Ettehiyyâtü','Namazda otururken okunur.','Buhârî, Müslim',[['التَّحِيَّاتُ لِلّٰهِ','Ettehiyyâtü lillâhi','Bütün saygılar Allah içindir;'],['وَالصَّلَوَاتُ وَالطَّيِّبَاتُ','vessalevâtü vettayyibât','bütün dualar ve güzel işler de.'],['السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ','Esselâmü aleyke eyyühen-nebiyyü','Ey Peygamber! Selam sana olsun,'],['وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ','ve rahmetullâhi ve berakâtüh','Allah’ın rahmeti ve bereketi de.'],['السَّلَامُ عَلَيْنَا','Esselâmü aleynâ','Selam bizim üzerimize'],['وَعَلَى عِبَادِ اللّٰهِ الصَّالِحِينَ','ve alâ ıbâdillâhis-sâlihîn','ve Allah’ın iyi kullarına olsun.'],['أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ','Eşhedü en lâ ilâhe illallâh','Şahitlik ederim ki Allah’tan başka ilah yoktur.'],['وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ','ve eşhedü enne Muhammeden abdühû ve Resûlüh','Yine şahitlik ederim ki Muhammed, O’nun kulu ve elçisidir.']]],
+['salli','Allâhümme salli','Ettehiyyâtü’den sonra, son oturuşta okunur.','Buhârî',[['اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ','Allâhümme salli alâ Muhammedin','Allah’ım! Muhammed’e rahmet eyle,'],['وَعَلَى آلِ مُحَمَّدٍ','ve alâ âli Muhammed','Muhammed’in ailesine de.'],['كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ','kemâ salleyte alâ İbrâhîme','İbrahim’e rahmet ettiğin gibi,'],['وَعَلَى آلِ إِبْرَاهِيمَ','ve alâ âli İbrâhîm','İbrahim’in ailesine de.'],['إِنَّكَ حَمِيدٌ مَجِيدٌ','inneke hamîdün mecîd','Sen övülmeye layıksın, çok yücesin.']]],
+['barik','Allâhümme bârik','Allâhümme salli’den sonra okunur.','Buhârî',[['اللّٰهُمَّ بَارِكْ عَلَى مُحَمَّدٍ','Allâhümme bârik alâ Muhammedin','Allah’ım! Muhammed’e bereket ver,'],['وَعَلَى آلِ مُحَمَّدٍ','ve alâ âli Muhammed','Muhammed’in ailesine de.'],['كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ','kemâ bârekte alâ İbrâhîme','İbrahim’e bereket verdiğin gibi,'],['وَعَلَى آلِ إِبْرَاهِيمَ','ve alâ âli İbrâhîm','İbrahim’in ailesine de.'],['إِنَّكَ حَمِيدٌ مَجِيدٌ','inneke hamîdün mecîd','Sen övülmeye layıksın, çok yücesin.']]],
+['rabbena-atina','Rabbenâ âtinâ','Namazda selamdan önce okunur.','Bakara suresi, 201. ayet',[['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً','Rabbenâ âtinâ fid-dünyâ haseneten','Rabbimiz! Bize dünyada iyilik ver,'],['وَفِي الْآخِرَةِ حَسَنَةً','ve fil-âhırati haseneten','ahirette de iyilik ver.'],['وَقِنَا عَذَابَ النَّارِ','ve kınâ azâben-nâr','Bizi ateşin azabından koru.']]],
+['rabbenagfirli','Rabbenağfirlî','Rabbenâ âtinâ’dan sonra okunur.','İbrâhîm suresi, 41. ayet',[['رَبَّنَا اغْفِرْ لِي','Rabbenağfirlî','Rabbimiz! Beni bağışla,'],['وَلِوَالِدَيَّ','ve livâlideyye','annemi ve babamı da,'],['وَلِلْمُؤْمِنِينَ','ve lilmü’minîne','bütün müminleri de,'],['يَوْمَ يَقُومُ الْحِسَابُ','yevme yekûmül-hısâb','hesap gününde.']]]]],
+['Kısa sureler',[
+['fatiha','Fâtiha suresi','Namazın her rekâtında okunur.','Kur’an, 1. sure',[['بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ','Bismillâhir-rahmânir-rahîm','Rahmân ve Rahîm olan Allah’ın adıyla.'],['الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ','Elhamdülillâhi rabbil-âlemîn','Hamd, âlemlerin Rabbi Allah’a mahsustur.'],['الرَّحْمٰنِ الرَّحِيمِ','Errahmânir-rahîm','O çok merhametli, çok şefkatlidir.'],['مَالِكِ يَوْمِ الدِّينِ','Mâliki yevmid-dîn','Hesap gününün sahibidir.'],['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','İyyâke na’büdü ve iyyâke nesteîn','Yalnız sana ibadet eder, yalnız senden yardım isteriz.'],['اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ','İhdinas-sırâtal-müstekîm','Bizi doğru yola ilet;'],['صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ','Sırâtallezîne en’amte aleyhim','nimet verdiğin kimselerin yoluna,'],['غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ','ğayril-mağdûbi aleyhim ve led-dâllîn','gazaba uğrayanların ve sapanların yoluna değil.']]],
+['ihlas','İhlâs suresi','Namazda Fâtiha’dan sonra okunabilir. Başında besmele çekilir.','Kur’an, 112. sure',[['قُلْ هُوَ اللّٰهُ أَحَدٌ','Kul hüvallâhü ehad','De ki: O Allah birdir.'],['اللّٰهُ الصَّمَدُ','Allâhüs-samed','Allah hiçbir şeye muhtaç değildir; her şey O’na muhtaçtır.'],['لَمْ يَلِدْ وَلَمْ يُولَدْ','Lem yelid ve lem yûled','O doğurmamış ve doğmamıştır.'],['وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','Ve lem yekün lehû küfüven ehad','Hiçbir şey O’na denk değildir.']]],
+['kevser','Kevser suresi','Namazda Fâtiha’dan sonra okunabilir. Başında besmele çekilir.','Kur’an, 108. sure',[['إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','İnnâ a’taynâkel-kevser','Şüphesiz biz sana Kevser’i verdik.'],['فَصَلِّ لِرَبِّكَ وَانْحَرْ','Fesalli lirabbike venhar','Öyleyse Rabbin için namaz kıl ve kurban kes.'],['إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ','İnne şânieke hüvel-ebter','Asıl soyu kesik olan, sana kin besleyendir.']]]]]];
+const D=G.flatMap(g=>g[1]),$=i=>document.getElementById(i),KEY='dua-bahcem-1';
+let S={done:{},noar:false};try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const got=id=>S.done[id]||[0,0,0],stars=id=>got(id).reduce((a,b)=>a+b,0);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const COL=['#d8342b','#fff','#ff8fa8','#1450a3'];
+const flower=(n,c)=>`<path d="M0 0V-44" stroke="#0c6b48" stroke-width="5" stroke-linecap="round"/>`+(n?`<path d="M0-3Q-20-10-19-34Q-3-24 0-3" fill="#0c6b48"/>`:'')+(n>1?`<path d="M0-3Q20-8 19-28Q4-22 0-3" fill="#178a5c"/>`:'')+
+(n>2?`<path d="M-17-70Q-20-42 0-40Q20-42 17-70Q10-66 8-58Q5-72 0-78Q-5-72-8-58Q-10-66-17-70z" fill="${c}"/><path d="M0-78Q-9-60 0-40Q9-60 0-78" fill="#0b2c4d" opacity=".16"/>`:`<path d="M0-62Q-10-48 0-40Q10-48 0-62" fill="#8fdc9d"/>`);
+const icon=(id,i)=>`<svg viewBox="-24 -82 48 86" aria-hidden="true">${flower(stars(id),COL[i%4]=='#fff'?'#ff8fa8':COL[i%4])}</svg>`;
+
+function home(){
+ document.body.classList.toggle('noar',S.noar);
+ $('arbtn').textContent=S.noar?'Arapça yazıyı göster':'Arapça yazıyı gizle';
+ const n=D.filter(d=>stars(d[0])>2).length;
+ $('count').textContent=n==D.length?'Bütün laleler açtı!':n?`${D.length} laleden ${n} tanesi açtı`:'Her öğrendiğin dua bir lale açtırır';
+ $('tulips').innerHTML=D.map((d,i)=>{const r=i%2,x=400+(i-(D.length-1)/2)*(24);return[r,`<g transform="translate(${x.toFixed(0)} ${r?462:410}) scale(${r?1:.82})"><g class="st ${stars(d[0])>2?'open':''}">${flower(stars(d[0]),COL[i%4])}</g></g>`]}).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
+ const nx=D.find(d=>stars(d[0])<3)||D[0];$('next').innerHTML=`<small>${n==D.length?'Baştan tekrar et':stars(nx[0])?'Kaldığın yerden devam et':'Sıradaki dua'}</small>${nx[1]}`;$('next').dataset.id=nx[0];
+ $('groups').innerHTML=G.map(g=>`<h2>${g[0]}</h2><div class="cards">${g[1].map(d=>`<button class="card" data-id="${d[0]}">${icon(d[0],D.indexOf(d))}<span><b>${d[1]}</b><small>${stars(d[0])>2?'Öğrendin!':stars(d[0])?`3 adımdan ${stars(d[0])} tamam`:d[2]}</small></span></button>`).join('')}</div>`).join('');
+}
+let cur,mode=0,step=0,hide=false,left,put,qs,right;
+function win(m){const a=[...got(cur[0])],before=stars(cur[0]);a[m]=1;S.done[cur[0]]=a;save();tabs();return stars(cur[0])>2&&before<3}
+function tabs(){[...$('tabs').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i==mode);b.textContent=['Öğren','Sırala','Anlamını bul'][i]+(got(cur[0])[i]?' ✓':'')})}
+function finish(m){const bloom=win(m),nx=got(cur[0]).indexOf(0);
+ $('stage').innerHTML=`<svg viewBox="-40 -86 80 92" width="150" height="170" aria-hidden="true"><g class="st open">${flower(stars(cur[0]),'#d8342b')}</g></svg><p class="ok">${bloom?'Lalen açtı!':'Aferin!'}</p><p class="an">${nx<0?'Bu duanın üç adımını da tamamladın.':'Lalen büyüyor. Sıradaki adıma geçelim.'}</p><div class="row"><button class="sub" data-a="again">Tekrar yap</button><button class="main" data-a="${nx<0?'home':'go'}" data-v="${nx}">${nx<0?'Bahçeyi gör':'Devam et'}</button></div>`}
+const dots=(n,k)=>`<div class="dots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
+let voiceAr=null;const sp=window.speechSynthesis;
+const findV=()=>{try{voiceAr=sp?.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}};findV();
+sp?.addEventListener?.('voiceschanged',()=>{findV();if(cur&&mode==0&&!$('dua').hidden&&$('stage').querySelector('[data-a=next]'))learn()});
+function learn(){const L=cur[4],l=L[step],h=hide?' hid':'';
+ $('stage').innerHTML=dots(L.length,step)+`<p class="ar${h}" lang="ar">${l[0]}</p><p class="ok${h}">${l[1]}</p><p class="an">${l[2]}</p><div class="row">${voiceAr?'<button class="sub" data-a="say">Dinle (cihaz sesi)</button>':''}<button class="sub" data-a="hide">${hide?'Göster':'Gizle, ezberden söyle'}</button></div><div class="row"><button class="sub" data-a="prev" ${step?'':'disabled'}>Geri</button><button class="main" data-a="next">${step<L.length-1?'Sonraki':'Hepsini okudum'}</button></div>`}
+function order(msg=''){
+ $('stage').innerHTML=`<p>Parçalara doğru sırayla dokun.</p><div class="slot">${put.join(' ')}</div><div class="row">${left.map((t,i)=>`<button class="pc" data-a="pc" data-v="${i}">${t}</button>`).join('')}</div><p class="msg">${msg}</p>`}
+function quiz(){const l=qs[step],o=[l[2]];for(const m of mix([...cur[4],...mix(D).slice(0,4).flatMap(d=>d[4])]))if(o.length<3&&!o.includes(m[2])&&m[1]!=l[1])o.push(m[2]);right=l[2];
+ $('stage').innerHTML=dots(qs.length,step)+`<p>Bu ne demek?</p><p class="ar" lang="ar">${l[0]}</p><p class="ok">${l[1]}</p><div class="opts">${mix(o).map(t=>`<button data-a="op">${t}</button>`).join('')}</div><p class="msg" id="qm"></p>`}
+function start(m){sp?.cancel();mode=m;step=0;hide=false;tabs();
+ if(m==0)learn();
+ if(m==1){const ls=cur[4].map(l=>l[1]);right=ls.length>3?ls:ls.join(' ').split(' ');put=[];left=mix(right);for(let k=0;k<9&&left.join()==right.join();k++)left=mix(right);order()}
+ if(m==2){qs=mix(cur[4]).slice(0,5);quiz()}}
+$('stage').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=+b.dataset.v;
+ if(a=='next'){if(step<cur[4].length-1){step++;learn()}else finish(0)}
+ if(a=='prev'){step--;learn()}
+ if(a=='hide'){hide=!hide;learn()}
+ if(a=='say'){try{A.pause();sp.cancel();const u=new SpeechSynthesisUtterance(cur[4][step][0]);u.voice=voiceAr;u.lang=voiceAr.lang;u.rate=.7;sp.speak(u)}catch(x){}}
+ if(a=='again')start(mode);
+ if(a=='go')start(v);
+ if(a=='home')location.hash='bahce';
+ if(a=='pc'){if(left[v]==right[put.length]){put.push(left[v]);left.splice(v,1);left.length?order('Doğru!'):finish(1)}else{order('Bu değil, bir daha dene.');$('stage').querySelectorAll('.pc')[v].classList.add('bad')}}
+ if(a=='op'){if(b.textContent==right){b.classList.add('good');$('stage').querySelectorAll('.opts button').forEach(x=>x.disabled=true);$('qm').textContent='Doğru!';const c=cur;setTimeout(()=>{if(cur!=c||mode!=2)return;step<qs.length-1?(step++,quiz()):finish(2)},900)}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');b.disabled=true;$('qm').textContent='Bir daha dene.'}}
+};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.m)};
+
+// Ses dosyaları: hazır olanlar ses/ klasöründe, eklenenler yalnızca bu tarayıcıda (IndexedDB)
+const store=(rw,f)=>new Promise((ok,no)=>{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('ses');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('ses',rw),q=f(t.objectStore('ses'));t.oncomplete=()=>{ok(q.result);r.result.close()};t.onerror=t.onabort=()=>no(t.error)}});
+const READY=id=>!['yemek-once','kolaylik','fatiha'].includes(id),A=$('aud');let url;
+const lab=()=>$('play').textContent=A.paused?'Duayı dinle':'Durdur';
+function player(b){A.pause();if(url)URL.revokeObjectURL(url);url=b?URL.createObjectURL(b):null;const src=url||(READY(cur[0])?`ses/${cur[0]}.mp3`:'');
+ if(src)A.src=src;else A.removeAttribute('src');$('ses').querySelector('.row').hidden=!src;$('fdel').hidden=!b;$('flab').textContent=b?'Sesi değiştir':'Ses dosyası ekle';
+ $('smsg').textContent=b?'Eklediğiniz ses':src?'Bilgisayar sesi':'Bu dua için henüz hazır ses yok. Aşağıdan ekleyebilirsiniz.';lab()}
+A.onplay=A.onpause=A.onended=lab;
+$('play').onclick=()=>{if(!A.paused){A.pause();A.currentTime=0;return}sp?.cancel();A.defaultPlaybackRate=A.playbackRate=$('slow').getAttribute('aria-pressed')=='true'?.7:1;A.play().catch(e=>{if(e.name!='AbortError')$('smsg').textContent='Ses çalınamadı. Bir daha deneyin.'})};
+$('slow').onclick=e=>{const v=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',v);A.defaultPlaybackRate=A.playbackRate=v?.7:1};
+$('loop').onclick=e=>{A.loop=!A.loop;e.target.setAttribute('aria-pressed',A.loop)};
+async function sound(){const id=cur[0];$('vmsg').textContent='';player(null);try{const b=await store('readonly',s=>s.get(id));if(cur[0]==id&&b)player(b)}catch(e){}}
+$('file').onchange=async e=>{const f=e.target.files[0],id=cur[0];e.target.value='';if(!f)return;player(f);try{await store('readwrite',s=>s.put(f,id));$('vmsg').textContent='Ses eklendi.'}catch(x){$('vmsg').textContent='Ses şimdi çalar, ama bu cihazda saklanamadı.'}};
+$('fdel').onclick=async()=>{try{await store('readwrite',s=>s.delete(cur[0]));player(null);$('vmsg').textContent='Ses kaldırıldı.'}catch(e){$('vmsg').textContent='Ses kaldırılamadı.'}};
+
+function route(){const d=D.find(d=>d[0]==location.hash.slice(1));sp?.cancel();$('home').hidden=!!d;$('dua').hidden=!d;
+ if(d){cur=d;$('name').textContent=d[1];$('when').textContent=d[2]+(d[3]?` Kaynak: ${d[3]}.`:'');
+  $('all').innerHTML=`<p class="ar" lang="ar">${d[4].map(l=>l[0]).join(' ')}</p><p><b>Okunuşu:</b> ${d[4].map(l=>l[1]).join(' ')}</p><p><b>Anlamı:</b> ${d[4].map(l=>l[2]).join(' ')}</p>`;
+  start(Math.max(0,got(d[0]).indexOf(0)));sound()}else{$('aud').pause();home()}
+ scrollTo(0,0)}
+$('home').onclick=e=>{const b=e.target.closest('[data-id]');if(b)location.hash=b.dataset.id};
+$('arbtn').onclick=()=>{S.noar=!S.noar;save();const y=scrollY;home();scrollTo(0,y)};
+$('back').onclick=()=>location.hash='bahce';
+addEventListener('hashchange',route);document.body.classList.toggle('noar',S.noar);route();
+}</script></body></html>
